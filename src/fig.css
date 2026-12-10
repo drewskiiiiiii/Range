@@ -1,0 +1,11 @@
+.fig{width:100%;height:100%;display:block}
+.fig line,.fig path{stroke-linecap:round;stroke-linejoin:round}
+.fg-n{stroke:#e4e8ee}.fg-f{stroke:#7b8494}.fg-t{stroke:#cfd5df}.fg-h{fill:#e4e8ee}
+.fg-hl{stroke:var(--accent,#6fd6bf);opacity:.55}
+.fg-ring{fill:none;stroke:var(--accent,#6fd6bf);stroke-width:2;opacity:.9}
+.fg-floor{stroke:#3a404b;stroke-width:1.5}
+.fg-wall{stroke:#4a5160;stroke-width:3}.fg-wallh{stroke:#343a45;stroke-width:1.5}
+.fg-roller{fill:#2b303a;stroke:#8d96a8;stroke-width:1.5}.fg-roller2{fill:#444b59}
+.fg-bench{fill:#2b303a;stroke:#59627a;stroke-width:1.5}
+.fg-ghost{opacity:.22}
+.fg-arrow{stroke:var(--accent,#6fd6bf);stroke-dasharray:3 3;opacity:.9}
