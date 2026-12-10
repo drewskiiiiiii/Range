@@ -31,7 +31,7 @@ a{color:var(--accent);text-decoration:none}
 /* layout */
 #app{display:flex;min-height:100vh}
 #side{display:none}
-#main{flex:1;min-width:0;padding:20px 16px calc(var(--nav) + 28px);max-width:980px;margin:0 auto;width:100%}
+#main{flex:1;min-width:0;padding:calc(20px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) calc(var(--nav) + 28px) calc(16px + env(safe-area-inset-left));max-width:980px;margin:0 auto;width:100%}
 #nav{position:fixed;bottom:0;left:0;right:0;height:var(--nav);display:flex;background:rgba(14,16,19,.88);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);z-index:20;padding-bottom:env(safe-area-inset-bottom)}
 #nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--mute);font-size:10.5px;letter-spacing:.01em}
 #nav a svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -107,7 +107,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 /* sheet / modal */
 #overlay{position:fixed;inset:0;z-index:80;display:none;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);align-items:flex-end;justify-content:center}
 #overlay.on{display:flex}
-.sheet{background:var(--bg2);border:1px solid var(--line2);border-radius:22px 22px 0 0;width:100%;max-width:640px;max-height:92vh;overflow:auto;padding:20px 18px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease}
+.sheet{background:var(--bg2);border:1px solid var(--line2);border-radius:22px 22px 0 0;width:100%;max-width:640px;max-height:calc(100vh - env(safe-area-inset-top) - 12px);overflow:auto;padding:20px 18px calc(22px + env(safe-area-inset-bottom));animation:up .22s ease}
 .sheet.wide{max-width:860px}
 @keyframes up{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
 @media(min-width:700px){#overlay{align-items:center}.sheet{border-radius:22px;padding:24px}}
@@ -167,7 +167,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 /* onboarding */
 #onb{position:fixed;inset:0;z-index:70;background:var(--bg);overflow:auto;display:none}
 #onb.on{display:block}
-.onb-in{max-width:640px;margin:0 auto;padding:24px 18px 40px;min-height:100%;display:flex;flex-direction:column;gap:18px}
+.onb-in{max-width:640px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top)) 18px calc(40px + env(safe-area-inset-bottom));min-height:100%;display:flex;flex-direction:column;gap:18px}
 .prog{display:flex;gap:5px}.prog i{flex:1;height:3px;border-radius:9px;background:rgba(255,255,255,.1)}.prog i.on{background:var(--accent)}
 .opt{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line2);border-radius:14px;cursor:pointer;background:transparent;text-align:left;width:100%;transition:.12s}
 .opt.on{border-color:rgba(120,212,189,.55);background:rgba(120,212,189,.07)}
@@ -177,7 +177,7 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 /* guided session */
 #sess{position:fixed;inset:0;z-index:60;background:radial-gradient(800px 500px at 50% 30%,rgba(120,212,189,.06),transparent 70%),#07080a;display:none;flex-direction:column;overflow:auto}
 #sess.on{display:flex}
-.s-in{max-width:1000px;margin:0 auto;width:100%;padding:14px 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;flex:1}
+.s-in{max-width:1000px;margin:0 auto;width:100%;padding:calc(14px + env(safe-area-inset-top)) 16px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:14px;flex:1}
 .s-top{display:flex;align-items:center;gap:12px}
 .s-prog{display:flex;gap:3px;flex:1}.s-prog i{flex:1;height:4px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;position:relative}.s-prog i b{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0))}
 .s-main{display:grid;gap:16px;flex:1;align-content:start}
@@ -199,6 +199,9 @@ input[type=range]{width:100%;accent-color:var(--accent);height:28px}
 .fbrow .chip{font-size:12.5px}
 .pulse{animation:pl 1.6s ease-in-out infinite}
 @keyframes pl{50%{opacity:.55}}
+
+/* iOS: no rubber-band bounce reveal, no tap flash, no text auto-zoom on inputs */
+html{-webkit-text-size-adjust:100%}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}input,select,textarea{font-size:max(16px,1em)}
 
 .fig{width:100%;height:100%;display:block}
 .fig line,.fig path{stroke-linecap:round;stroke-linejoin:round}
