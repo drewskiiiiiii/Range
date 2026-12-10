@@ -130,7 +130,7 @@ function saveRegion(form) {
   // 'Both' replaces any single-side entries for the same region so they are not double counted
   if (side === 'B') S.body = S.body.filter(x => !(x.region === rid && x.side !== 'B'));
   S.bodyHist.push({ ts: e.ts, region: rid, side, sev: e.sev, types });
-  Store.save(); App.closeModal(); App.render(true); App.toast(types.includes('pain') && e.sev >= 4 ? 'Saved. Painful areas are kept gentle or excluded from routines.' : 'Saved');
+  Store.save(); App.closeModal(); App.render(true); if ($('#onb').classList.contains('on')) Onb.draw(); App.toast(types.includes('pain') && e.sev >= 4 ? 'Saved. Painful areas are kept gentle or excluded from routines.' : 'Saved');
 }
 
 /* ---- symptom editor ---- */

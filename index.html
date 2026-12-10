@@ -1568,7 +1568,7 @@ function saveRegion(form) {
   // 'Both' replaces any single-side entries for the same region so they are not double counted
   if (side === 'B') S.body = S.body.filter(x => !(x.region === rid && x.side !== 'B'));
   S.bodyHist.push({ ts: e.ts, region: rid, side, sev: e.sev, types });
-  Store.save(); App.closeModal(); App.render(true); App.toast(types.includes('pain') && e.sev >= 4 ? 'Saved. Painful areas are kept gentle or excluded from routines.' : 'Saved');
+  Store.save(); App.closeModal(); App.render(true); if ($('#onb').classList.contains('on')) Onb.draw(); App.toast(types.includes('pain') && e.sev >= 4 ? 'Saved. Painful areas are kept gentle or excluded from routines.' : 'Saved');
 }
 
 /* ---- symptom editor ---- */
@@ -2030,7 +2030,7 @@ const Actions = {
   async exclude(b) { const id = b.dataset.id; Store.s.exclusions[id] = { reason: 'Marked uncomfortable', ts: Date.now(), auto: false }; Store.save(); exDetail(id); App.toast('Excluded from routines. Re-enable any time.'); App.render(true); },
   reenable(b) { delete Store.s.exclusions[b.dataset.id]; Store.save(); App.toast('Re-enabled'); if ($('#overlay').classList.contains('on')) exDetail(b.dataset.id); App.render(true); },
   region(b) { regionEditor(b.dataset.r, b.dataset.s); },
-  async 'region-del'(b) { const S = Store.s, r = b.dataset.r, s = b.dataset.s; App.closeModal(); if (!(await App.confirm(`Remove ${esc(RMAP[r].n.toLowerCase())} from your body map?`, 'Remove', { danger: true }))) return; S.body = S.body.filter(e => !(e.region === r && e.side === s)); S.bodyHist.push({ ts: Date.now(), region: r, side: s, sev: 0, types: ['tight'] }); Store.save(); App.render(true); },
+  async 'region-del'(b) { const S = Store.s, r = b.dataset.r, s = b.dataset.s; App.closeModal(); if (!(await App.confirm(`Remove ${esc(RMAP[r].n.toLowerCase())} from your body map?`, 'Remove', { danger: true }))) return; S.body = S.body.filter(e => !(e.region === r && e.side === s)); S.bodyHist.push({ ts: Date.now(), region: r, side: s, sev: 0, types: ['tight'] }); Store.save(); App.render(true); if ($('#onb').classList.contains('on')) Onb.draw(); },
   'sym-new'(b) { App.closeModal(); symptomEditor(b && b.dataset.r); },
   'sym-res'(b) { const y = Store.s.symptoms.find(x => x.id === b.dataset.id); if (y) { y.resolved = !y.resolved; if (y.resolved) y.resolvedAt = Date.now(); Store.save(); App.render(true); } },
   async 'sym-del'(b) { if (await App.confirm('Delete this symptom record?', 'Delete', { danger: true })) { const S = Store.s; S.symptoms = S.symptoms.filter(x => x.id !== b.dataset.id); Store.save(); App.render(true); } },
