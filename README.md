@@ -21,3 +21,6 @@ Sources are in `src/`; `node build.js` regenerates `index.html`.
 - Not medical advice. The app never diagnoses; sharp or worsening pain, neurological symptoms, new weakness or bladder/bowel changes trigger urgent-care guidance and pause routine generation.
 - Exercise demos are schematic animated pose illustrations, not video.
 - Recommendations are deterministic and rule-based; thresholds and priority decay are heuristic.
+
+## Image credits
+27 of the exercises show real photos (start/end positions) from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), released into the public domain (Unlicense). They are bundled in `img/` (resized) so the app stays offline. The remaining exercises use the built-in animated pose illustrations.
